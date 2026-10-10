@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.holger-schrinner.de)",
+      "WebFetch(domain:holger-schrinner.no-ip.biz)",
+      "Bash(curl *)",
+      "WebFetch(domain:web.archive.org)",
+      "Bash(npx create-next-app@latest *)"
+    ]
+  }
+}
