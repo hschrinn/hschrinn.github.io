@@ -6,6 +6,7 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { projects } from "@/lib/data/projects";
+import { useTranslation } from "@/lib/i18n/context";
 
 function ImpactMetric({ value, index }: { value: string; index: number }) {
   return (
@@ -24,9 +25,27 @@ function ImpactMetric({ value, index }: { value: string; index: number }) {
 
 function ProjectCard({
   project,
+  projectT,
+  headings,
   index,
 }: {
   project: (typeof projects)[number];
+  projectT: {
+    title: string;
+    category: string;
+    challenge: string;
+    approach: string;
+    architecture: string;
+    outcome: string;
+    impact: readonly string[];
+  };
+  headings: {
+    challenge: string;
+    approach: string;
+    architecture: string;
+    outcome: string;
+    impact: string;
+  };
   index: number;
 }) {
   return (
@@ -38,22 +57,20 @@ function ProjectCard({
     >
       <Card className="overflow-hidden transition-shadow hover:shadow-md">
         <CardContent className="p-0">
-          {/* Header band */}
           <div className="border-b border-[var(--border)] bg-[var(--muted)] px-6 py-4">
             <Badge variant="accent" className="mb-2">
-              {project.category}
+              {projectT.category}
             </Badge>
-            <h3 className="text-xl font-semibold">{project.title}</h3>
+            <h3 className="text-xl font-semibold">{projectT.title}</h3>
           </div>
 
           <div className="space-y-6 p-6">
-            {/* Challenge / Approach / Architecture / Outcome */}
             {(
               [
-                ["Challenge", project.challenge],
-                ["Approach", project.approach],
-                ["Architecture", project.architecture],
-                ["Outcome", project.outcome],
+                [headings.challenge, projectT.challenge],
+                [headings.approach, projectT.approach],
+                [headings.architecture, projectT.architecture],
+                [headings.outcome, projectT.outcome],
               ] as const
             ).map(([heading, text]) => (
               <div key={heading}>
@@ -66,19 +83,17 @@ function ProjectCard({
               </div>
             ))}
 
-            {/* Impact metrics */}
             <div>
               <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Impact
+                {headings.impact}
               </h4>
               <div className="flex flex-wrap gap-2">
-                {project.impact.map((metric, i) => (
+                {projectT.impact.map((metric, i) => (
                   <ImpactMetric key={metric} value={metric} index={i} />
                 ))}
               </div>
             </div>
 
-            {/* Technology tags */}
             <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-5">
               {project.technologies.map((tech) => (
                 <Badge key={tech} variant="outline">
@@ -94,15 +109,20 @@ function ProjectCard({
 }
 
 export function ProjectsContent() {
+  const { t } = useTranslation();
+
   return (
     <Section>
-      <SectionHeader
-        title="Projects & Impact"
-        subtitle="Selected case studies demonstrating enterprise-scale technology delivery — from challenge through architecture to measurable business outcomes."
-      />
+      <SectionHeader title={t.projects.title} subtitle={t.projects.subtitle} />
       <div className="space-y-10">
         {projects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            projectT={t.projects.items[i]}
+            headings={t.projects.headings}
+            index={i}
+          />
         ))}
       </div>
     </Section>

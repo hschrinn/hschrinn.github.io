@@ -14,9 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/context";
 
 export function ExpertiseContent() {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const { t } = useTranslation();
 
   function toggle(slug: string) {
     setExpanded((prev) => (prev === slug ? null : slug));
@@ -26,14 +28,15 @@ export function ExpertiseContent() {
     <main>
       <Section className="pt-32 md:pt-40">
         <SectionHeader
-          title="Areas of Expertise"
-          subtitle="Two decades of experience across enterprise architecture, infrastructure, AI, and digital transformation — with the depth to advise and the hands-on knowledge to deliver."
+          title={t.expertise.title}
+          subtitle={t.expertise.subtitle}
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {expertiseAreas.map((area, i) => {
             const Icon = area.icon;
             const isOpen = expanded === area.slug;
+            const areaT = t.expertise.areas[i];
 
             return (
               <motion.div
@@ -71,9 +74,9 @@ export function ExpertiseContent() {
                         )}
                       />
                     </div>
-                    <CardTitle className="text-lg">{area.title}</CardTitle>
+                    <CardTitle className="text-lg">{areaT.title}</CardTitle>
                     <CardDescription className="mt-1 leading-relaxed">
-                      {area.summary}
+                      {areaT.summary}
                     </CardDescription>
                   </CardHeader>
 
@@ -88,10 +91,10 @@ export function ExpertiseContent() {
                       >
                         <CardContent className="space-y-4">
                           <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
-                            {area.description}
+                            {areaT.description}
                           </p>
                           <div className="flex flex-wrap gap-1.5">
-                            {area.capabilities.map((cap) => (
+                            {areaT.capabilities.map((cap) => (
                               <Badge key={cap} variant="muted">
                                 {cap}
                               </Badge>

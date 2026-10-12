@@ -5,13 +5,20 @@ import { Award, Briefcase, Flag } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { careerTimeline, certifications, milestones } from "@/lib/data/career";
+import { certifications as certData } from "@/lib/data/career";
+import { useTranslation } from "@/lib/i18n/context";
 
 function TimelineItem({
   item,
   index,
 }: {
-  item: (typeof careerTimeline)[number];
+  item: {
+    role: string;
+    company: string;
+    period: string;
+    description: string;
+    highlights: readonly string[];
+  };
   index: number;
 }) {
   return (
@@ -22,26 +29,20 @@ function TimelineItem({
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="relative pl-10 pb-12 last:pb-0 md:pl-0 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8"
     >
-      {/* Mobile timeline line */}
       <div className="absolute left-[7px] top-2 bottom-0 w-px bg-[var(--border)] md:hidden" />
-
-      {/* Mobile dot */}
       <div className="absolute left-0 top-2 h-[15px] w-[15px] rounded-full border-[3px] border-[var(--primary)] bg-[var(--background)] md:hidden" />
 
-      {/* Desktop: period on the left */}
       <div className="hidden md:flex md:justify-end md:items-start md:pt-1">
         <span className="text-sm font-medium text-[var(--muted-foreground)]">
           {item.period}
         </span>
       </div>
 
-      {/* Desktop center line + dot */}
       <div className="hidden md:flex md:flex-col md:items-center">
         <div className="h-[15px] w-[15px] rounded-full border-[3px] border-[var(--primary)] bg-[var(--background)] shrink-0" />
         <div className="w-px flex-1 bg-[var(--border)]" />
       </div>
 
-      {/* Card content */}
       <Card className="transition-shadow hover:shadow-md">
         <CardContent className="p-6">
           <span className="text-sm font-medium text-[var(--muted-foreground)] md:hidden">
@@ -74,9 +75,11 @@ function TimelineItem({
 function CertificationCard({
   cert,
   index,
+  verifyLabel,
 }: {
-  cert: (typeof certifications)[number];
+  cert: { name: string; issuer: string; url: string };
   index: number;
+  verifyLabel: string;
 }) {
   return (
     <motion.div
@@ -97,12 +100,14 @@ function CertificationCard({
               <Award className="h-5 w-5 text-[var(--accent)]" />
             </div>
             <div className="min-w-0">
-              <h4 className="text-sm font-semibold leading-tight">{cert.name}</h4>
+              <h4 className="text-sm font-semibold leading-tight">
+                {cert.name}
+              </h4>
               <p className="mt-1 text-xs text-[var(--muted-foreground)]">
                 {cert.issuer}
               </p>
               <Badge variant="muted" className="mt-2">
-                Verify on Credly
+                {verifyLabel}
               </Badge>
             </div>
           </CardContent>
@@ -115,9 +120,11 @@ function CertificationCard({
 function MilestoneItem({
   item,
   index,
+  isLast,
 }: {
-  item: (typeof milestones)[number];
+  item: { year: string; title: string; description: string };
   index: number;
+  isLast: boolean;
 }) {
   return (
     <motion.div
@@ -131,9 +138,7 @@ function MilestoneItem({
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]">
           <Flag className="h-3.5 w-3.5 text-[var(--primary-foreground)]" />
         </div>
-        {index < milestones.length - 1 && (
-          <div className="w-px flex-1 bg-[var(--border)]" />
-        )}
+        {!isLast && <div className="w-px flex-1 bg-[var(--border)]" />}
       </div>
       <div className="pb-8">
         <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -149,50 +154,96 @@ function MilestoneItem({
 }
 
 export function CareerContent() {
+  const { t } = useTranslation();
+
+  const certs = t.career.certs.map((c, i) => ({
+    ...c,
+    url: certData[i].url,
+  }));
+
   return (
     <>
-      {/* Hero */}
       <Section>
-        <SectionHeader
-          title="Career"
-          subtitle="Over three decades of software engineering and technology leadership — from mainframe development to enterprise architecture and cloud transformation."
-        />
+        <SectionHeader title={t.career.title} subtitle={t.career.subtitle} />
         <div className="flex items-center gap-3 text-sm text-[var(--muted-foreground)]">
           <Briefcase className="h-4 w-4" />
-          <span>30+ years in technology</span>
+          <span>{t.career.yearsInTech}</span>
           <span className="text-[var(--border)]">·</span>
-          <span>{certifications.length} certifications</span>
+          <span>
+            {certs.length} {t.career.certifications}
+          </span>
           <span className="text-[var(--border)]">·</span>
-          <span>{milestones.length} key milestones</span>
+          <span>
+            {t.career.milestones.length} {t.career.keyMilestones}
+          </span>
         </div>
       </Section>
 
-      {/* Timeline */}
       <Section alt>
-        <h3 className="mb-10 text-xl font-semibold">Professional Timeline</h3>
+        <h3 className="mb-10 text-xl font-semibold">
+          {t.career.professionalTimeline}
+        </h3>
         <div className="relative">
-          {careerTimeline.map((item, i) => (
-            <TimelineItem key={item.id} item={item} index={i} />
+          {t.career.timeline.map((item, i) => (
+            <TimelineItem key={i} item={item} index={i} />
           ))}
         </div>
       </Section>
 
-      {/* Certifications */}
       <Section>
-        <h3 className="mb-8 text-xl font-semibold">Certifications</h3>
+        <h3 className="mb-8 text-xl font-semibold">
+          {t.career.certificationsTitle}
+        </h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert, i) => (
-            <CertificationCard key={cert.name} cert={cert} index={i} />
+          {certs.map((cert, i) => (
+            <CertificationCard
+              key={cert.name}
+              cert={cert}
+              index={i}
+              verifyLabel={t.common.verifyOnCredly}
+            />
           ))}
         </div>
       </Section>
 
-      {/* Milestones */}
       <Section alt>
-        <h3 className="mb-8 text-xl font-semibold">Key Milestones</h3>
+        <h3 className="mb-8 text-xl font-semibold">
+          {t.career.keyMilestonesTitle}
+        </h3>
         <div className="max-w-xl">
-          {milestones.map((item, i) => (
-            <MilestoneItem key={item.year} item={item} index={i} />
+          {t.career.milestones.map((item, i) => (
+            <MilestoneItem
+              key={item.year}
+              item={item}
+              index={i}
+              isLast={i === t.career.milestones.length - 1}
+            />
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <h3 className="mb-8 text-xl font-semibold">
+          {t.career.competenciesTitle}
+        </h3>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {t.career.competencies.map((comp, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+            >
+              <Card className="h-full">
+                <CardContent className="p-6">
+                  <h4 className="text-sm font-semibold">{comp.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                    {comp.description}
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </Section>

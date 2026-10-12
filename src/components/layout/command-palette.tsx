@@ -15,21 +15,23 @@ import {
   Layers,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-
-const pages = [
-  { name: "Home", href: "/", icon: Home },
-  { name: "About", href: "/about", icon: User },
-  { name: "Expertise", href: "/expertise", icon: Layers },
-  { name: "Career", href: "/career", icon: Briefcase },
-  { name: "Projects", href: "/projects", icon: FolderOpen },
-  { name: "Technology Radar", href: "/technology-radar", icon: Radar },
-  { name: "Contact", href: "/contact", icon: Mail },
-];
+import { useTranslation } from "@/lib/i18n/context";
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const { setTheme, resolvedTheme } = useTheme();
+  const { locale, t } = useTranslation();
+
+  const pages = [
+    { name: t.common.commandPalette.home, href: `/${locale}`, icon: Home },
+    { name: t.common.commandPalette.about, href: `/${locale}/about`, icon: User },
+    { name: t.common.commandPalette.expertise, href: `/${locale}/expertise`, icon: Layers },
+    { name: t.common.commandPalette.career, href: `/${locale}/career`, icon: Briefcase },
+    { name: t.common.commandPalette.projects, href: `/${locale}/projects`, icon: FolderOpen },
+    { name: t.common.commandPalette.technologyRadar, href: `/${locale}/technology-radar`, icon: Radar },
+    { name: t.common.commandPalette.contact, href: `/${locale}/contact`, icon: Mail },
+  ];
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -58,14 +60,14 @@ export function CommandPalette() {
           <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-2xl">
             <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--muted-foreground)]">
               <Command.Input
-                placeholder="Navigate to..."
+                placeholder={t.common.commandPalette.placeholder}
                 className="h-12 w-full border-b border-[var(--border)] bg-transparent px-4 text-sm outline-none placeholder:text-[var(--muted-foreground)]"
               />
               <Command.List className="max-h-80 overflow-y-auto p-2">
                 <Command.Empty className="py-6 text-center text-sm text-[var(--muted-foreground)]">
-                  No results found.
+                  {t.common.commandPalette.noResults}
                 </Command.Empty>
-                <Command.Group heading="Pages">
+                <Command.Group heading={t.common.commandPalette.pages}>
                   {pages.map((page) => (
                     <Command.Item
                       key={page.href}
@@ -78,9 +80,9 @@ export function CommandPalette() {
                     </Command.Item>
                   ))}
                 </Command.Group>
-                <Command.Group heading="Actions">
+                <Command.Group heading={t.common.commandPalette.actions}>
                   <Command.Item
-                    value="Toggle theme"
+                    value={t.common.commandPalette.toggleTheme}
                     onSelect={() => {
                       setTheme(resolvedTheme === "dark" ? "light" : "dark");
                       setOpen(false);
@@ -92,7 +94,7 @@ export function CommandPalette() {
                     ) : (
                       <Moon className="h-4 w-4 text-[var(--muted-foreground)]" />
                     )}
-                    Toggle theme
+                    {t.common.commandPalette.toggleTheme}
                   </Command.Item>
                 </Command.Group>
               </Command.List>
@@ -100,7 +102,7 @@ export function CommandPalette() {
                 <kbd className="rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px]">
                   esc
                 </kbd>{" "}
-                to close
+                {t.common.commandPalette.close}
               </div>
             </Command>
           </div>

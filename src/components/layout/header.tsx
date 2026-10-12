@@ -7,7 +7,8 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/data/site";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useTranslation } from "@/lib/i18n/context";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -16,6 +17,16 @@ export function Header() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const { locale, t } = useTranslation();
+
+  const nav = [
+    { label: t.common.nav.about, href: `/${locale}/about` },
+    { label: t.common.nav.expertise, href: `/${locale}/expertise` },
+    { label: t.common.nav.career, href: `/${locale}/career` },
+    { label: t.common.nav.projects, href: `/${locale}/projects` },
+    { label: t.common.nav.radar, href: `/${locale}/technology-radar` },
+    { label: t.common.nav.contact, href: `/${locale}/contact` },
+  ];
 
   useEffect(() => {
     setMounted(true);
@@ -58,17 +69,15 @@ export function Header() {
           className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8"
           aria-label="Primary"
         >
-          {/* Logo / Name */}
           <Link
-            href="/"
+            href={`/${locale}`}
             className="text-lg font-semibold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80"
           >
-            {siteConfig.name}
+            Holger Schrinner
           </Link>
 
-          {/* Desktop navigation */}
           <div className="hidden items-center gap-1 md:flex">
-            {siteConfig.nav.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -83,13 +92,14 @@ export function Header() {
               </Link>
             ))}
 
-            {/* Theme toggle */}
+            <LanguageSwitcher />
+
             <Button
               variant="ghost"
               size="icon"
-              className="ml-2"
+              className="ml-1"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t.common.toggleTheme}
             >
               {mounted ? (
                 theme === "dark" ? (
@@ -103,13 +113,13 @@ export function Header() {
             </Button>
           </div>
 
-          {/* Mobile controls */}
           <div className="flex items-center gap-2 md:hidden">
+            <LanguageSwitcher />
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t.common.toggleTheme}
             >
               {mounted ? (
                 theme === "dark" ? (
@@ -125,7 +135,7 @@ export function Header() {
               variant="ghost"
               size="icon"
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? t.common.closeMenu : t.common.openMenu}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
@@ -138,7 +148,6 @@ export function Header() {
         </nav>
       </header>
 
-      {/* Mobile overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -152,7 +161,7 @@ export function Header() {
               className="flex h-full flex-col items-center justify-center gap-6"
               aria-label="Mobile"
             >
-              {siteConfig.nav.map((item, i) => (
+              {nav.map((item, i) => (
                 <motion.div
                   key={item.href}
                   initial={{ opacity: 0, y: 12 }}

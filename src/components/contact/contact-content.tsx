@@ -16,43 +16,45 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { siteConfig } from "@/lib/data/site";
-
-const contactLinks = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.author.email,
-    href: `mailto:${siteConfig.author.email}`,
-  },
-  {
-    icon: ExternalLink,
-    label: "LinkedIn",
-    value: "holger-schrinner",
-    href: siteConfig.author.linkedin,
-  },
-  {
-    icon: GitBranch,
-    label: "GitHub",
-    value: "hschrinn",
-    href: siteConfig.author.github,
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: siteConfig.author.location,
-    href: null,
-  },
-  {
-    icon: KeyRound,
-    label: "PGP Fingerprint",
-    value: siteConfig.author.pgpFingerprint,
-    href: null,
-  },
-];
+import { useTranslation } from "@/lib/i18n/context";
 
 export function ContactContent() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const { t } = useTranslation();
+
+  const contactLinks = [
+    {
+      icon: Mail,
+      label: t.contact.labels.email,
+      value: siteConfig.author.email,
+      href: `mailto:${siteConfig.author.email}`,
+    },
+    {
+      icon: ExternalLink,
+      label: t.contact.labels.linkedin,
+      value: "holger-schrinner",
+      href: siteConfig.author.linkedin,
+    },
+    {
+      icon: GitBranch,
+      label: t.contact.labels.github,
+      value: "hschrinn",
+      href: siteConfig.author.github,
+    },
+    {
+      icon: MapPin,
+      label: t.contact.labels.location,
+      value: siteConfig.author.location,
+      href: null,
+    },
+    {
+      icon: KeyRound,
+      label: t.contact.labels.pgpFingerprint,
+      value: siteConfig.author.pgpFingerprint,
+      href: null,
+    },
+  ];
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,15 +77,18 @@ export function ContactContent() {
     setSubmitted(true);
   }
 
+  const errorMessages: Record<string, string> = {
+    name: t.contact.form.errorName,
+    email: t.contact.form.errorEmail,
+    subject: t.contact.form.errorSubject,
+    message: t.contact.form.errorMessage,
+  };
+
   return (
     <Section>
-      <SectionHeader
-        title="Get in Touch"
-        subtitle="Whether you have a question, a collaboration idea, or just want to connect — I'd be happy to hear from you."
-      />
+      <SectionHeader title={t.contact.title} subtitle={t.contact.subtitle} />
 
       <div className="grid gap-12 lg:grid-cols-5">
-        {/* Contact information */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -113,7 +118,9 @@ export function ContactContent() {
                   <a
                     key={link.label}
                     href={link.href}
-                    target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                    target={
+                      link.href.startsWith("mailto") ? undefined : "_blank"
+                    }
                     rel={
                       link.href.startsWith("mailto")
                         ? undefined
@@ -138,13 +145,12 @@ export function ContactContent() {
             <Button variant="outline" size="lg" asChild>
               <a href="/cv-holger-schrinner.pdf" download>
                 <Download className="h-4 w-4" />
-                Download CV
+                {t.contact.downloadCv}
               </a>
             </Button>
           </div>
         </motion.div>
 
-        {/* Contact form */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -156,69 +162,73 @@ export function ContactContent() {
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <CheckCircle className="mb-4 h-12 w-12 text-green-600 dark:text-green-400" />
-                <h3 className="text-xl font-semibold">Message Sent</h3>
+                <h3 className="text-xl font-semibold">{t.contact.form.sent}</h3>
                 <p className="mt-2 text-[var(--muted-foreground)]">
-                  Thank you for reaching out. I&apos;ll get back to you as soon
-                  as possible.
+                  {t.contact.form.sentDescription}
                 </p>
                 <Button
                   variant="outline"
                   className="mt-6"
                   onClick={() => setSubmitted(false)}
                 >
-                  Send Another Message
+                  {t.contact.form.sendAnother}
                 </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <FormField
-                    label="Name"
+                    label={t.contact.form.name}
                     name="name"
                     type="text"
-                    placeholder="Your name"
+                    placeholder={t.contact.form.namePlaceholder}
                     error={errors.name}
+                    errorMessage={errorMessages.name}
                   />
                   <FormField
-                    label="Email"
+                    label={t.contact.form.email}
                     name="email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder={t.contact.form.emailPlaceholder}
                     error={errors.email}
+                    errorMessage={errorMessages.email}
                   />
                 </div>
                 <FormField
-                  label="Subject"
+                  label={t.contact.form.subject}
                   name="subject"
                   type="text"
-                  placeholder="What is this about?"
+                  placeholder={t.contact.form.subjectPlaceholder}
                   error={errors.subject}
+                  errorMessage={errorMessages.subject}
                 />
                 <div>
                   <label
                     htmlFor="message"
                     className="mb-1.5 block text-sm font-medium"
                   >
-                    Message
+                    {t.contact.form.message}
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
-                    placeholder="Your message..."
+                    placeholder={t.contact.form.messagePlaceholder}
                     className={`w-full rounded-md border bg-[var(--background)] px-3 py-2 text-sm transition-colors placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] ${
-                      errors.message ? "border-red-500" : "border-[var(--border)]"
+                      errors.message
+                        ? "border-red-500"
+                        : "border-[var(--border)]"
                     }`}
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs text-red-500">
-                      Please enter a message.
+                      {errorMessages.message}
                     </p>
                   )}
                 </div>
                 <Button type="submit" size="lg">
                   <Send className="h-4 w-4" />
-                  Send Message
+                  {t.contact.form.send}
                 </Button>
               </form>
             )}
@@ -235,12 +245,14 @@ function FormField({
   type,
   placeholder,
   error,
+  errorMessage,
 }: {
   label: string;
   name: string;
   type: string;
   placeholder: string;
   error?: boolean;
+  errorMessage: string;
 }) {
   return (
     <div>
@@ -256,9 +268,7 @@ function FormField({
           error ? "border-red-500" : "border-[var(--border)]"
         }`}
       />
-      {error && (
-        <p className="mt-1 text-xs text-red-500">Please enter your {label.toLowerCase()}.</p>
-      )}
+      {error && <p className="mt-1 text-xs text-red-500">{errorMessage}</p>}
     </div>
   );
 }

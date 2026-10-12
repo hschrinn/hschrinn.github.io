@@ -6,20 +6,24 @@ import { ArrowRight } from "lucide-react";
 import { expertiseAreas } from "@/lib/data/expertise";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { useTranslation } from "@/lib/i18n/context";
 
 const preview = expertiseAreas.slice(0, 6);
 
 export function ExpertisePreview() {
+  const { locale, t } = useTranslation();
+
   return (
     <Section alt>
       <SectionHeader
-        title="Areas of Expertise"
-        subtitle="Two decades of experience across enterprise architecture, infrastructure, AI, and digital transformation."
+        title={t.home.expertise.title}
+        subtitle={t.home.expertise.subtitle}
       />
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {preview.map((area, i) => {
           const Icon = area.icon;
+          const areaT = t.expertise.areas[i];
           return (
             <motion.div
               key={area.slug}
@@ -28,15 +32,15 @@ export function ExpertisePreview() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: i * 0.08, duration: 0.4 }}
             >
-              <Link href="/expertise" className="group block h-full">
+              <Link href={`/${locale}/expertise`} className="group block h-full">
                 <Card className="h-full transition-colors hover:border-[var(--accent)]">
                   <CardHeader>
                     <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-[var(--muted)]">
                       <Icon className="h-5 w-5 text-[var(--accent)]" />
                     </div>
-                    <CardTitle className="text-lg">{area.title}</CardTitle>
+                    <CardTitle className="text-lg">{areaT.title}</CardTitle>
                     <CardDescription className="mt-2 leading-relaxed">
-                      {area.summary}
+                      {areaT.summary}
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -54,10 +58,10 @@ export function ExpertisePreview() {
         className="mt-10 text-center"
       >
         <Link
-          href="/expertise"
+          href={`/${locale}/expertise`}
           className="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:underline"
         >
-          View All Expertise
+          {t.home.expertise.viewAll}
           <ArrowRight className="h-4 w-4" />
         </Link>
       </motion.div>

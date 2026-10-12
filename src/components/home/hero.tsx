@@ -5,13 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const stats = [
-  { value: "30+", label: "Years Experience" },
-  { value: "9", label: "Expertise Areas" },
-  { value: "8+", label: "Companies" },
-  { value: "4", label: "Key Projects" },
-];
+import { useTranslation } from "@/lib/i18n/context";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -23,14 +17,21 @@ const fadeUp = {
 };
 
 export function Hero() {
+  const { locale, t } = useTranslation();
+
+  const stats = [
+    { value: "30+", label: t.home.hero.stats.experience },
+    { value: "9", label: t.home.hero.stats.expertiseAreas },
+    { value: "8+", label: t.home.hero.stats.companies },
+    { value: "4", label: t.home.hero.stats.keyProjects },
+  ];
+
   return (
     <section className="relative flex min-h-screen flex-col justify-center overflow-hidden">
-      {/* Subtle grid background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-40"
       />
-      {/* Radial fade-out so the grid doesn't hit the edges hard */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_100%)]"
@@ -38,7 +39,6 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-6xl px-6 py-24 lg:px-8">
         <div className="flex flex-col items-center gap-12 md:flex-row md:gap-16">
-          {/* Text column */}
           <div className="flex-1 text-center md:text-left">
             <motion.p
               variants={fadeUp}
@@ -47,7 +47,7 @@ export function Hero() {
               custom={0}
               className="mb-4 text-sm font-semibold uppercase tracking-widest text-[var(--accent)]"
             >
-              Technology Leader &middot; Enterprise Architect &middot; ISA Information Security Architect
+              {t.home.hero.roleBar}
             </motion.p>
 
             <motion.h1
@@ -57,9 +57,11 @@ export function Hero() {
               custom={1}
               className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"
             >
-              Bridging Technology{" "}
-              <span className="text-[var(--accent)]">Strategy</span> and{" "}
-              Execution
+              {t.home.hero.title}{" "}
+              <span className="text-[var(--accent)]">
+                {t.home.hero.titleAccent}
+              </span>{" "}
+              {t.home.hero.titleEnd}
             </motion.h1>
 
             <motion.p
@@ -69,8 +71,7 @@ export function Hero() {
               custom={2}
               className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted-foreground)] md:text-xl"
             >
-              Senior Technology Leader specializing in Enterprise Architecture,
-              AI, Cloud Infrastructure, and Digital Transformation.
+              {t.home.hero.subtitle}
             </motion.p>
 
             <motion.div
@@ -81,21 +82,20 @@ export function Hero() {
               className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start"
             >
               <Button asChild size="lg">
-                <Link href="/expertise">
-                  Explore My Work
+                <Link href={`/${locale}/expertise`}>
+                  {t.home.hero.exploreWork}
                   <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="/contact">
+                <Link href={`/${locale}/contact`}>
                   <Mail className="mr-1 h-4 w-4" />
-                  Get in Touch
+                  {t.home.hero.getInTouch}
                 </Link>
               </Button>
             </motion.div>
           </div>
 
-          {/* Portrait */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -115,7 +115,6 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Stats bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
