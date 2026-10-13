@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 
+export const dynamic = "force-static";
+
 const baseUrl = "https://www.holger-schrinner.de";
 
 export default function sitemap(): MetadataRoute.Sitemap {
