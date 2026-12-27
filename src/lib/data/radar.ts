@@ -206,4 +206,127 @@ export const radarItems: RadarItem[] = [
     description:
       "Pure on-premises strategies are increasingly difficult to justify. Hybrid is the pragmatic default.",
   },
+  // Languages & Frameworks — from career projects
+  {
+    name: "Java / J2EE",
+    ring: "adopt",
+    quadrant: "languages",
+    description:
+      "Enterprise backbone for over two decades. Used across Daimler, Mairdumont, Falk, and Brokat projects.",
+  },
+  {
+    name: "C++",
+    ring: "adopt",
+    quadrant: "languages",
+    description:
+      "Deep experience from Brokat (PMS, XChange, Twister) through Falk/United Navigation. Still relevant for performance-critical systems.",
+  },
+  {
+    name: "C# / .NET",
+    ring: "adopt",
+    quadrant: "languages",
+    description:
+      "Used at Falk/United Navigation for mobile and internet navigation solutions. Strong enterprise ecosystem.",
+  },
+  {
+    name: "PL/1",
+    ring: "hold",
+    quadrant: "languages",
+    description:
+      "Mainframe language from IBM Deutschland days (1993–1994). Legacy skill, no new adoption.",
+  },
+  // Platforms — databases and runtimes
+  {
+    name: "PostgreSQL",
+    ring: "adopt",
+    quadrant: "platforms",
+    description:
+      "Proven open-source relational database. Used at Mairdumont for the Content API with Glassfish.",
+  },
+  {
+    name: "Elasticsearch",
+    ring: "adopt",
+    quadrant: "platforms",
+    description:
+      "Full-text search and analytics engine. Core component of the Mairdumont Content API.",
+  },
+  {
+    name: "Oracle Database",
+    ring: "adopt",
+    quadrant: "platforms",
+    description:
+      "Enterprise-grade RDBMS used across Daimler, Heiler Software, and Brokat PMS projects.",
+  },
+  {
+    name: "DB2",
+    ring: "hold",
+    quadrant: "platforms",
+    description:
+      "IBM mainframe and enterprise database. Used at Daimler and IBM Deutschland. Legacy in most contexts.",
+  },
+  {
+    name: "Apache Tomcat",
+    ring: "adopt",
+    quadrant: "platforms",
+    description:
+      "Lightweight Java servlet container. Still widely used for Java web applications.",
+  },
+  {
+    name: "WebSphere",
+    ring: "hold",
+    quadrant: "platforms",
+    description:
+      "IBM's enterprise application server used at Daimler. Being replaced by lighter alternatives.",
+  },
+  {
+    name: "JBoss / WildFly",
+    ring: "hold",
+    quadrant: "platforms",
+    description:
+      "Open-source Java EE application server used at Daimler. Losing ground to Spring Boot and cloud-native approaches.",
+  },
+  {
+    name: "WebLogic",
+    ring: "hold",
+    quadrant: "platforms",
+    description:
+      "Oracle's enterprise Java server used at Encorus for J2EE and mobile payment. Legacy platform.",
+  },
+  {
+    name: "GlassFish",
+    ring: "hold",
+    quadrant: "platforms",
+    description:
+      "Java EE reference implementation used at Mairdumont. Largely abandoned in favor of modern alternatives.",
+  },
+  // Techniques — from career
+  {
+    name: "CORBA",
+    ring: "hold",
+    quadrant: "techniques",
+    description:
+      "Distributed object middleware from Brokat Twister. Superseded by REST, gRPC, and message queues.",
+  },
+  {
+    name: "Enterprise Integration Patterns",
+    ring: "adopt",
+    quadrant: "techniques",
+    description:
+      "Messaging (JMS), integration servers (Brokat XChange), and API-driven architectures remain fundamental.",
+  },
+  // Tools
+  {
+    name: "Eclipse IDE",
+    ring: "hold",
+    quadrant: "tools",
+    description:
+      "Used at Heiler Software for PIM development. IntelliJ and VS Code have largely replaced it.",
+  },
+  {
+    name: "Docker",
+    ring: "adopt",
+    quadrant: "tools",
+    description:
+      "Container runtime that revolutionized deployment. Foundation for Kubernetes and modern CI/CD.",
+  },
 ];
