@@ -505,6 +505,96 @@ const fr: Dictionary = {
           "Déploiement dans les services financiers",
         ],
       },
+      {
+        title: "Gestion des informations produit",
+        category: "Applications d'entreprise",
+        challenge:
+          "Développement d'un système de gestion des informations produit (PIM) chez Heiler Software pour centraliser et gérer les données produit pour les clients entreprise.",
+        approach:
+          "Développement de composants PIM en Java avec Eclipse RCP comme framework applicatif et Oracle comme base de données backend.",
+        architecture:
+          "Application de bureau basée sur Eclipse RCP avec base de données Oracle pour la persistance et la gestion des données produit.",
+        outcome:
+          "Livraison d'une plateforme PIM permettant aux clients entreprise de centraliser, enrichir et distribuer efficacement les informations produit.",
+        impact: [
+          "Données produit centralisées",
+          "Plateforme PIM entreprise",
+          "Application Eclipse RCP",
+          "Intégration Oracle",
+        ],
+      },
+      {
+        title: "Plateforme de paiement mobile",
+        category: "FinTech",
+        challenge:
+          "Développement d'une application J2EE pour le traitement de paiements mobiles chez Encorus, permettant des transactions sans espèces sécurisées.",
+        approach:
+          "Construction d'une solution de paiement mobile basée sur J2EE avec messagerie XML, logique métier EJB, JMS pour le traitement asynchrone, déployée sur WebLogic.",
+        architecture:
+          "Application J2EE sur WebLogic avec EJB pour la logique métier, JMS pour la messagerie et interfaces de services basées sur XML.",
+        outcome:
+          "Livraison d'une plateforme de paiement mobile supportant le traitement sécurisé de transactions sans espèces de niveau entreprise.",
+        impact: [
+          "Traitement de paiements mobiles",
+          "Transactions sécurisées",
+          "Plateforme J2EE entreprise",
+          "Déploiement WebLogic",
+        ],
+      },
+      {
+        title: "Serveur d'intégration XChange",
+        category: "Infrastructure",
+        challenge:
+          "Développement d'une plateforme de serveur d'intégration chez Brokat pour permettre une connectivité transparente entre systèmes d'entreprise hétérogènes.",
+        approach:
+          "Développement central du serveur d'intégration XChange en C++, fournissant un routage fiable des messages et une traduction de protocoles entre systèmes.",
+        architecture:
+          "Serveur d'intégration en C++ permettant la traduction de protocoles et le routage de messages à travers les frontières des systèmes d'entreprise.",
+        outcome:
+          "Contribution à une plateforme d'intégration de production utilisée dans les services financiers pour l'interconnexion des systèmes.",
+        impact: [
+          "Intégration d'entreprise",
+          "Traduction de protocoles",
+          "Routage de messages",
+          "Déploiement dans les services financiers",
+        ],
+      },
+      {
+        title: "Système de gestion de portefeuille",
+        category: "FinTech",
+        challenge:
+          "Développement d'un système de gestion de portefeuille chez Brokat pour le suivi et l'analyse de portefeuilles financiers dans des environnements bancaires.",
+        approach:
+          "Développement en C++ pour le calcul haute performance et Oracle pour la persistance fiable des données financières.",
+        architecture:
+          "Application C++ avec base de données Oracle backend pour la gestion et l'analyse des données de portefeuille financier.",
+        outcome:
+          "Livraison d'une plateforme de gestion de portefeuille utilisée par des institutions financières pour le suivi et l'analyse de portefeuilles sur un engagement de trois ans.",
+        impact: [
+          "Gestion de portefeuille financier",
+          "Calcul haute performance",
+          "Déploiement bancaire",
+          "3 ans de développement",
+        ],
+      },
+      {
+        title: "PersonalDB",
+        category: "Applications d'entreprise",
+        challenge:
+          "Développement d'une application de gestion des ressources humaines chez IBM Deutschland pour l'administration du personnel sur mainframe.",
+        approach:
+          "Développement mainframe en PL/1 avec IMS pour la gestion transactionnelle et DB/2 pour la persistance des données.",
+        architecture:
+          "Application mainframe IBM utilisant PL/1, gestionnaire de transactions IMS et base de données DB/2.",
+        outcome:
+          "Livraison d'une application de gestion des ressources humaines supportant les processus d'administration du personnel chez IBM Deutschland.",
+        impact: [
+          "Plateforme de gestion RH",
+          "Application mainframe",
+          "IBM Deutschland",
+          "Développement PL/1",
+        ],
+      },
     ],
   },
   radar: {

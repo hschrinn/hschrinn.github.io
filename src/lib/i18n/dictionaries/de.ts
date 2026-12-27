@@ -505,6 +505,96 @@ const de: Dictionary = {
           "Einsatz im Finanzdienstleistungsbereich",
         ],
       },
+      {
+        title: "Produktinformationsmanagement",
+        category: "Unternehmensanwendungen",
+        challenge:
+          "Entwicklung eines Produktinformationsmanagement-Systems (PIM) bei Heiler Software zur Zentralisierung und Verwaltung von Produktdaten für Unternehmenskunden.",
+        approach:
+          "Entwicklung von PIM-Komponenten mit Java und Eclipse RCP als Anwendungsframework sowie Oracle als Backend-Datenbank.",
+        architecture:
+          "Eclipse RCP-basierte Desktop-Anwendung mit Oracle-Datenbank für Produktdatenpersistenz und -verwaltung.",
+        outcome:
+          "Bereitstellung einer PIM-Plattform, die Unternehmenskunden die zentrale Verwaltung, Anreicherung und Verteilung von Produktinformationen ermöglicht.",
+        impact: [
+          "Zentralisierte Produktdaten",
+          "Enterprise PIM-Plattform",
+          "Eclipse RCP-Anwendung",
+          "Oracle-Integration",
+        ],
+      },
+      {
+        title: "Mobile-Payment-Plattform",
+        category: "FinTech",
+        challenge:
+          "Entwicklung einer J2EE-Anwendung für Mobile-Payment-Verarbeitung bei Encorus zur Ermöglichung sicherer bargeldloser Transaktionen.",
+        approach:
+          "Aufbau einer J2EE-basierten Mobile-Payment-Lösung mit XML-Messaging, EJB-Geschäftslogik, JMS für asynchrone Verarbeitung, deployed auf WebLogic.",
+        architecture:
+          "J2EE-Anwendung auf WebLogic mit EJB für Geschäftslogik, JMS für Messaging und XML-basierten Service-Schnittstellen.",
+        outcome:
+          "Bereitstellung einer Mobile-Payment-Plattform für sichere, unternehmenstaugliche bargeldlose Transaktionsverarbeitung.",
+        impact: [
+          "Mobile-Payment-Verarbeitung",
+          "Sichere Transaktionen",
+          "J2EE-Enterprise-Plattform",
+          "WebLogic-Deployment",
+        ],
+      },
+      {
+        title: "XChange Integration Server",
+        category: "Infrastruktur",
+        challenge:
+          "Entwicklung einer Integrationsserver-Plattform bei Brokat zur nahtlosen Verbindung heterogener Unternehmenssysteme.",
+        approach:
+          "Kernentwicklung des XChange Integration Servers in C++ mit zuverlässigem Message-Routing und Protokollübersetzung zwischen Systemen.",
+        architecture:
+          "C++-basierter Integrationsserver für Protokollübersetzung und Message-Routing über Systemgrenzen hinweg.",
+        outcome:
+          "Beitrag zu einer produktionsreifen Integrationsplattform für Systemvernetzung im Finanzdienstleistungsbereich.",
+        impact: [
+          "Enterprise-Integration",
+          "Protokollübersetzung",
+          "Message-Routing",
+          "Einsatz im Finanzdienstleistungsbereich",
+        ],
+      },
+      {
+        title: "Portfolio Management System",
+        category: "FinTech",
+        challenge:
+          "Entwicklung eines Portfolio-Management-Systems bei Brokat zur Verfolgung und Analyse von Finanzportfolios in Bankumgebungen.",
+        approach:
+          "Entwicklung in C++ für Hochleistungsberechnung und Oracle für zuverlässige Finanzdatenpersistenz.",
+        architecture:
+          "C++-Anwendung mit Oracle-Datenbank-Backend für Finanzportfolio-Datenverwaltung und -Analyse.",
+        outcome:
+          "Bereitstellung einer Portfolio-Management-Plattform für Finanzinstitute zur Portfolioverfolgung und -analyse über einen dreijährigen Einsatz.",
+        impact: [
+          "Finanzportfolio-Management",
+          "Hochleistungsberechnung",
+          "Einsatz im Bankwesen",
+          "3 Jahre Entwicklung",
+        ],
+      },
+      {
+        title: "PersonalDB",
+        category: "Unternehmensanwendungen",
+        challenge:
+          "Entwicklung einer Personalverwaltungsanwendung bei IBM Deutschland für Mainframe-basierte Personaladministration.",
+        approach:
+          "Mainframe-Entwicklung mit PL/1, IMS für Transaktionsmanagement und DB/2 für Datenpersistenz.",
+        architecture:
+          "IBM-Mainframe-Anwendung mit PL/1, IMS-Transaktionsmanager und DB/2-Datenbank.",
+        outcome:
+          "Bereitstellung einer Personalverwaltungsanwendung zur Unterstützung der Personaladministrationsprozesse bei IBM Deutschland.",
+        impact: [
+          "HR-Management-Plattform",
+          "Mainframe-Anwendung",
+          "IBM Deutschland",
+          "PL/1-Entwicklung",
+        ],
+      },
     ],
   },
   radar: {

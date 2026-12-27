@@ -503,6 +503,96 @@ const en = {
           "Financial services deployment",
         ],
       },
+      {
+        title: "Product Information Management",
+        category: "Enterprise Applications",
+        challenge:
+          "Building a Product Information Management (PIM) system at Heiler Software to centralize and manage product data across enterprise clients.",
+        approach:
+          "Development of PIM components using Java with Eclipse RCP as the application framework and Oracle as the backend database.",
+        architecture:
+          "Eclipse RCP-based desktop application backed by Oracle database for product data persistence and management.",
+        outcome:
+          "Delivered a PIM platform enabling enterprise clients to centralize, enrich, and distribute product information efficiently.",
+        impact: [
+          "Centralized product data",
+          "Enterprise PIM platform",
+          "Eclipse RCP application",
+          "Oracle integration",
+        ],
+      },
+      {
+        title: "Mobile Payment Platform",
+        category: "FinTech",
+        challenge:
+          "Developing a J2EE application for mobile payment processing at Encorus, enabling secure cashless transactions.",
+        approach:
+          "Built a J2EE-based mobile payment solution with XML messaging, EJB business logic, JMS for asynchronous processing, deployed on WebLogic.",
+        architecture:
+          "J2EE application on WebLogic with EJB for business logic, JMS for messaging, and XML-based service interfaces.",
+        outcome:
+          "Delivered a mobile payment platform supporting secure, enterprise-grade cashless transaction processing.",
+        impact: [
+          "Mobile payment processing",
+          "Secure transactions",
+          "J2EE enterprise platform",
+          "WebLogic deployment",
+        ],
+      },
+      {
+        title: "XChange Integration Server",
+        category: "Infrastructure",
+        challenge:
+          "Developing an integration server platform at Brokat to enable seamless connectivity between heterogeneous enterprise systems.",
+        approach:
+          "Core development of the XChange integration server using C++, providing reliable message routing and protocol translation between systems.",
+        architecture:
+          "C++-based integration server enabling protocol translation and message routing across enterprise system boundaries.",
+        outcome:
+          "Contributed to a production-grade integration platform used in financial services for system interconnection.",
+        impact: [
+          "Enterprise integration",
+          "Protocol translation",
+          "Message routing",
+          "Financial services deployment",
+        ],
+      },
+      {
+        title: "Portfolio Management System",
+        category: "FinTech",
+        challenge:
+          "Building a portfolio management system at Brokat for tracking and analyzing financial portfolios in banking environments.",
+        approach:
+          "Development using C++ for high-performance computation and Oracle for reliable financial data persistence.",
+        architecture:
+          "C++ application with Oracle database backend for financial portfolio data management and analysis.",
+        outcome:
+          "Delivered a portfolio management platform used by financial institutions for portfolio tracking and analysis over a three-year engagement.",
+        impact: [
+          "Financial portfolio management",
+          "High-performance computation",
+          "Banking deployment",
+          "3 years of development",
+        ],
+      },
+      {
+        title: "PersonalDB",
+        category: "Enterprise Applications",
+        challenge:
+          "Developing a human resource management application at IBM Deutschland for mainframe-based personnel administration.",
+        approach:
+          "Mainframe development using PL/1 with IMS for transaction management and DB/2 for data persistence.",
+        architecture:
+          "IBM mainframe application using PL/1, IMS transaction manager, and DB/2 database.",
+        outcome:
+          "Delivered a human resource management application supporting personnel administration processes at IBM Deutschland.",
+        impact: [
+          "HR management platform",
+          "Mainframe application",
+          "IBM Deutschland",
+          "PL/1 development",
+        ],
+      },
     ],
   },
   radar: {
